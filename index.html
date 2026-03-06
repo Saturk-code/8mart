@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта!</title>
+    <link rel="shortcut icon" href="icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="card fade-in">
+        <svg class="flower flower1" viewBox="0 0 100 100" fill="#f8c3d2">
+            <circle cx="50" cy="50" r="15" fill="#ffb6c1"/>
+            <circle cx="35" cy="40" r="12" fill="#ff9eb5"/>
+            <circle cx="65" cy="40" r="12" fill="#ff9eb5"/>
+            <circle cx="35" cy="60" r="12" fill="#ff9eb5"/>
+            <circle cx="65" cy="60" r="12" fill="#ff9eb5"/>
+            <circle cx="50" cy="50" r="8" fill="#f4a6c1"/>
+        </svg>
+        <svg class="flower flower2" viewBox="0 0 100 100" fill="#e6a4c4">
+            <circle cx="50" cy="50" r="20" fill="#f2c1d6"/>
+            <circle cx="30" cy="40" r="15" fill="#e6a4c4"/>
+            <circle cx="70" cy="40" r="15" fill="#e6a4c4"/>
+            <circle cx="30" cy="60" r="15" fill="#e6a4c4"/>
+            <circle cx="70" cy="60" r="15" fill="#e6a4c4"/>
+            <circle cx="50" cy="50" r="10" fill="#d98fb0"/>
+        </svg>
+
+        <h1>С 8 Марта, <span id="typed-name"></span>!</h1>
+        <div class="subtitle">С праздником весны, любви и красоты</div>
+
+        <div class="greeting-text">
+            <p>Алина!</p>
+            <p>Пусть этот день подарит тебе море улыбок, нежность первых цветов и тепло солнечных лучей. Ты - самая лучшая, и в этот весенний праздник хочется пожелать тебе счастья, исполнения желаний и бесконечной радости.</p>
+            <p>Спасибо тебе за твою красоту, доброту и свет, которым ты наполняешь этот мир.</p>
+            <p>Хорошего тебе дня!</p>
+        </div>
+
+        <div class="slider">
+            <div class="slides">
+                <div class="slide active"><img src="photo1.png" alt=""></div>
+                <div class="slide"><img src="photo3.png" alt=""></div>
+                <div class="slide"><img src="photo4.png" alt=""></div>
+                <div class="slide"><img src="photo5.png" alt=""></div>
+                <div class="slide"><img src="photo6.png" alt=""></div>
+                <div class="slide"><img src="photo7.png" alt=""></div>
+                <div class="slide"><img src="photo8.png" alt=""></div>
+                <div class="slide"><img src="photo9.png" alt=""></div>
+                <div class="slide"><img src="photo10.png" alt=""></div>
+            </div>
+            <button class="prev">❮</button>
+            <button class="next">❯</button>
+            <div class="dots"></div>
+        </div>
+
+        <audio id="bg-music" loop src="background.mp3"></audio>
+        <button id="music-toggle" class="music-btn">🎵 Включить музыку</button>
+
+        <div class="petals"></div>
+
+        <div class="footer">
+            <span class="heart"></span> Ну ты знаешь от кого это<span class="heart"></span>
+        </div>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prev = document.querySelector('.prev');
+        const next = document.querySelector('.next');
+        const dotsContainer = document.querySelector('.dots');
+        let current = 0;
+
+        slides.forEach((_, i) => {
+            const dot = document.createElement('span');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        });
+        const dots = document.querySelectorAll('.dot');
+
+        function goToSlide(n) {
+            slides[current].classList.remove('active');
+            dots[current].classList.remove('active');
+            current = (n + slides.length) % slides.length;
+            slides[current].classList.add('active');
+            dots[current].classList.add('active');
+        }
+
+        prev.addEventListener('click', () => goToSlide(current - 1));
+        next.addEventListener('click', () => goToSlide(current + 1));
+
+        const music = document.getElementById('bg-music');
+        const btn = document.getElementById('music-toggle');
+        music.volume = 0.3;
+        btn.addEventListener('click', () => {
+            if (music.paused) {
+                music.play();
+                btn.textContent = '⏸ Пауза';
+            } else {
+                music.pause();
+                btn.textContent = '🎵 Включить музыку';
+            }
+        });
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = Math.random() * 5 + 5 + 's';
+            petal.style.opacity = Math.random() * 0.5 + 0.3;
+            petal.style.width = Math.random() * 15 + 10 + 'px';
+            petal.style.height = petal.style.width;
+            document.querySelector('.petals').appendChild(petal);
+            setTimeout(() => petal.remove(), 10000);
+        }
+        setInterval(createPetal, 300);
+
+        const name = "Алина";
+        let i = 0;
+        const speed = 150;
+        const target = document.getElementById('typed-name');
+        function typeWriter() {
+            if (i < name.length) {
+                target.innerHTML += name.charAt(i);
+                i++;
+                setTimeout(typeWriter, speed);
+            }
+        }
+        typeWriter();
+    </script>
+</body>
+</html>
